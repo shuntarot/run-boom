@@ -1,0 +1,18 @@
+# BOOM v3, decode width 2 (boom-src's BoomV3W2Config). Only the core,
+# rtl/BoomTop.sv, is this config's: `make` copies the wrapper,
+# ../rtl/boom_top.veryl, into rtl/ (run it before `veryl build`).
+[project]
+name    = "run_boom_v3_w2"
+version = "0.1.0"
+
+[build]
+sources    = ["rtl"]
+reset_type = "async_low"
+
+[dependencies]
+hns = { path = "/home/tsunoda/work/veryl/harness/rtl/hns" }
+
+[lint.portability]
+# hns::mem writes its array from both ports, the form Vivado infers a
+# true dual port BRAM from. Veryl asks the user of hns to accept that.
+allow_in_dependencies = ["multiple_assign"]
