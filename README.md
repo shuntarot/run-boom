@@ -67,7 +67,8 @@ console, types `KEYS` at the first shell prompt (by default
 `cat /proc/cpuinfo; exit`) and stops at the exit status, or at a kernel
 panic. The core's asserts are on from cycle 20: before the wrapper's reset
 register first takes the reset, the core runs from all-zero state. `v3-w2`
-runs at about 15K cycles a second.
+runs at about 15K cycles a second: it reaches the shell prompt at cycle
+228M and powers off at 236M, after 4.4 hours.
 
 On the VCU118 (50 MHz, PCIe). `v3-w2` meets timing with 0.26 ns to spare;
 the core takes 122K LUTs and 64K registers:
