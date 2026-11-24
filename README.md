@@ -70,8 +70,7 @@ register first takes the reset, the core runs from all-zero state. `v3-w2`
 runs at about 15K cycles a second: it reaches the shell prompt at cycle
 228M and powers off at 236M, after 4.4 hours.
 
-On the VCU118 (50 MHz, PCIe). `v3-w2` meets timing with 0.26 ns to spare;
-the core takes 122K LUTs and 64K registers:
+On the VCU118 (50 MHz, PCIe). `v3-w2` meets timing with 0.26 ns to spare:
 
 ```bash
 cd v3-w2
@@ -83,3 +82,13 @@ hio --regs hns/vcu118/regs.json cpu boot ../linux.elf
 ```
 
 `exit` at the shell powers off and ends `hio cpu boot`.
+
+## Size
+
+LUT and FF counts, block RAM in 36 Kb blocks, after place and route. The
+core is the DUT alone; the design adds the harness, with the memory latency
+model (`model = true`), and the board's memory controller.
+
+| Config | Target | Clock | Core LUT / FF / BRAM / DSP | Design LUT / FF / BRAM / DSP |
+|---|---|---|---|---|
+| `v3-w2` | `xilinx/vcu118`, PCIe | 50 MHz | 121,535 / 64,221 / 35 / 61 | 157,865 / 104,559 / 82.5 / 64 |
