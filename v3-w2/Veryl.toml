@@ -10,7 +10,7 @@ sources    = ["rtl"]
 reset_type = "async_low"
 
 [dependencies]
-hns = { path = "/home/tsunoda/work/veryl/harness/rtl/hns" }
+hns = { git = "https://github.com/shuntarot/uharness", project = "hns", version = "0.15.0" }
 
 [lint.portability]
 # hns::mem writes its array from both ports, the form Vivado infers a

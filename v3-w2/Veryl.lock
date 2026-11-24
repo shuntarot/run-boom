@@ -4,7 +4,14 @@ version = 1
 
 [[projects]]
 name = "hns"
-source = "/home/tsunoda/work/veryl/harness/rtl/hns"
 dependencies = []
+
+[projects.source]
+uuid = "2d93f244-e8d9-5cc6-9410-5286885854de"
+url = "https://github.com/shuntarot/uharness"
+path = "rtl/hns"
+project = "hns"
+version = "0.15.0"
+revision = "f57e837521c230cac7c4e2aac5cfde9eb85bf021"
 
 [projects.properties]
