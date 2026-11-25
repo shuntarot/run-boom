@@ -1,0 +1,9 @@
+/* boom.dts for the configs that run at 40 MHz (v3-w4): mtime counts at a
+ * tenth of that. */
+/include/ "boom.dts"
+
+/ {
+	cpus {
+		timebase-frequency = <4000000>;
+	};
+};

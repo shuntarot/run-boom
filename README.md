@@ -16,10 +16,17 @@ they cannot be in one filelist.
 | Directory | boom-src config | Core |
 |---|---|---|
 | `v3-w2/` | `BoomV3W2Config` | BOOM v3 (SonicBOOM), BOOM's `MediumBoom`: fetch 4, decode 2, ROB 64, TAGE-L |
+| `v3-w4/` | `BoomV3W4Config` | BOOM v3 (SonicBOOM), BOOM's `MegaBoom`: fetch 8, decode 4, ROB 128, TAGE-L |
+
+The width in a name is the decode width; each config is BOOM's own, caches
+included.
 
 Every config is one BOOM core, RV64GC (`rv64imafdc`) with Sv39 and an FPU,
-16 KB L1 caches (the data cache non-blocking), the CLINT, no PLIC, and a
-debug module on APB. mtime counts at a tenth of the clock.
+a non-blocking L1 data cache, the CLINT, no PLIC, and a debug module on APB.
+mtime counts at a tenth of the clock: `v3-w2` runs at 50 MHz, `v3-w4` at
+40 MHz (it misses timing at 50 MHz). The L1 caches are 16 KB with 4 ways
+and 2 MSHRs in `v3-w2`, 32 KB with 8 ways and 8 MSHRs, and next-line
+prefetching, in `v3-w4`.
 
 `rtl/boom_top.veryl` is the wrapper for all of them; `make -C <config>`
 copies it next to that config's `rtl/BoomTop.sv` (boom-src's output, as it
@@ -55,10 +62,11 @@ there). The firmware is built for this core:
 - BOOM has PMP: the firmware opens memory to S-mode through it.
 
 The device tree, `boom.dts`, is run-rocket's but for the names.
+`boom-40mhz.dts` is the same with mtime at 4 MHz, for the 40 MHz configs.
 
 ```bash
 make -C ../run-heliodor/linux       # the kernel
-make                                # linux.elf
+make                                # linux.elf (50 MHz), linux-40mhz.elf
 make -C sim                         # boots it in Verilator (CONFIG=v3-w2)
 ```
 
@@ -70,7 +78,10 @@ register first takes the reset, the core runs from all-zero state. `v3-w2`
 runs at about 15K cycles a second: it reaches the shell prompt at cycle
 228M and powers off at 236M, after 4.4 hours.
 
-On the VCU118 (50 MHz, PCIe). `v3-w2` meets timing with 0.26 ns to spare:
+On the VCU118, with PCIe. `v3-w2` runs at 50 MHz and meets timing with
+0.26 ns to spare. `v3-w4` misses 50 MHz by 0.41 ns (from branch resolution
+to the data cache's s1 stage); at 40 MHz the core's clock has 0.58 ns to
+spare, and it runs `linux-40mhz.elf`:
 
 ```bash
 cd v3-w2
@@ -92,3 +103,4 @@ model (`model = true`), and the board's memory controller.
 | Config | Target | Clock | Core LUT / FF / BRAM / DSP | Design LUT / FF / BRAM / DSP |
 |---|---|---|---|---|
 | `v3-w2` | `xilinx/vcu118`, PCIe | 50 MHz | 121,535 / 64,221 / 35 / 61 | 157,865 / 104,559 / 82.5 / 64 |
+| `v3-w4` | `xilinx/vcu118`, PCIe | 40 MHz | 389,505 / 120,256 / 105 / 72 | 426,264 / 160,666 / 152.5 / 75 |

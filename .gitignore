@@ -20,4 +20,5 @@
 
 # make
 /linux.elf
+/linux-40mhz.elf
 /build/
