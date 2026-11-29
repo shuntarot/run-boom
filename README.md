@@ -104,3 +104,14 @@ model (`model = true`), and the board's memory controller.
 |---|---|---|---|---|
 | `v3-w2` | `xilinx/vcu118`, PCIe | 50 MHz | 121,535 / 64,221 / 35 / 61 | 157,865 / 104,559 / 82.5 / 64 |
 | `v3-w4` | `xilinx/vcu118`, PCIe | 40 MHz | 389,505 / 120,256 / 105 / 72 | 426,264 / 160,666 / 152.5 / 75 |
+
+## License
+
+MIT (`LICENSE`), except the cores in `v3-w2/rtl/BoomTop.sv` and
+`v3-w4/rtl/BoomTop.sv`. They are generated from BOOM, rocket-chip,
+berkeley-hardfloat, cde and diplomacy, and are under their licenses:
+
+- `LICENSE.BOOM`: BOOM (BSD 3-Clause)
+- `LICENSE.Berkeley`: rocket-chip (BSD)
+- `LICENSE.hardfloat`: berkeley-hardfloat (BSD)
+- `LICENSE.SiFive`: rocket-chip, BOOM, cde and diplomacy (Apache-2.0)
